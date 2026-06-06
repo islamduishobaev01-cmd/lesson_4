@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python для детей 🐍 — if, elif, else и while</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f1a;
+  --bg2: #161628;
+  --bg3: #1e1e36;
+  --card: #1a1a2e;
+  --card2: #22223b;
+  --border: #2d2d5a;
+  --accent: #7c3aed;
+  --accent2: #a78bfa;
+  --accent3: #c4b5fd;
+  --green: #10b981;
+  --green2: #34d399;
+  --yellow: #f59e0b;
+  --yellow2: #fcd34d;
+  --red: #ef4444;
+  --red2: #fca5a5;
+  --blue: #3b82f6;
+  --blue2: #93c5fd;
+  --pink: #ec4899;
+  --orange: #f97316;
+  --text: #e2e8f0;
+  --text2: #94a3b8;
+  --text3: #64748b;
+  --radius: 16px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --glow: 0 0 20px rgba(124,58,237,0.4);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+/* Stars background */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,.35) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 55%, rgba(255,255,255,.25) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 40% 10%, rgba(255,255,255,.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 75%, rgba(255,255,255,.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 30%, rgba(255,255,255,.35) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 85% 60%, rgba(255,255,255,.25) 0%, transparent 100%),
+    radial-gradient(1px 1px at 92% 20%, rgba(255,255,255,.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 15% 80%, rgba(255,255,255,.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 45%, rgba(255,255,255,.15) 0%, transparent 100%),
+    radial-gradient(1px 1px at 78% 88%, rgba(255,255,255,.2) 0%, transparent 100%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ===== PROGRESS BAR ===== */
+#progress-bar{
+  position:fixed;
+  top:0;left:0;
+  height:4px;
+  width:0%;
+  background:linear-gradient(90deg,var(--accent),var(--pink),var(--yellow));
+  z-index:1000;
+  transition:width .3s ease;
+  box-shadow:0 0 10px var(--accent);
+}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;
+  top:4px;left:0;right:0;
+  z-index:900;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 24px;
+  background:rgba(15,15,26,.85);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(124,58,237,.2);
+}
+.nav-logo{font-size:1.2rem;font-weight:900;color:var(--accent2);}
+.nav-progress{
+  display:flex;align-items:center;gap:8px;
+  font-size:.85rem;color:var(--text2);
+}
+.nav-dots{display:flex;gap:6px;}
+.nav-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--border);
+  transition:background .3s,transform .3s;
+}
+.nav-dot.done{background:var(--green);}
+.nav-dot.active{background:var(--accent2);transform:scale(1.4);}
+
+/* ===== SECTIONS ===== */
+section{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:100px 20px 60px;
+  z-index:1;
+}
+section:nth-child(even){background:rgba(22,22,40,.5);}
+
+/* ===== HERO ===== */
+.hero{
+  text-align:center;
+  background:radial-gradient(ellipse at center top, rgba(124,58,237,.25) 0%, transparent 60%);
+}
+.hero-emoji{
+  font-size:5rem;
+  animation:float 3s ease-in-out infinite;
+  display:block;
+  margin-bottom:16px;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-12px);}
+}
+.hero h1{
+  font-size:clamp(2rem,6vw,4rem);
+  font-weight:900;
+  line-height:1.1;
+  background:linear-gradient(135deg,#c4b5fd,#a78bfa,#ec4899,#f59e0b);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:16px;
+}
+.hero p{
+  font-size:clamp(1rem,2.5vw,1.25rem);
+  color:var(--text2);
+  max-width:600px;
+  margin:0 auto 40px;
+  line-height:1.7;
+}
+.tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:40px;}
+.tag{
+  padding:6px 16px;border-radius:100px;
+  font-size:.85rem;font-weight:700;
+  border:1.5px solid;
+}
+.tag-purple{color:var(--accent2);border-color:var(--accent);background:rgba(124,58,237,.1);}
+.tag-green{color:var(--green2);border-color:var(--green);background:rgba(16,185,129,.1);}
+.tag-yellow{color:var(--yellow2);border-color:var(--yellow);background:rgba(245,158,11,.1);}
+.tag-blue{color:var(--blue2);border-color:var(--blue);background:rgba(59,130,246,.1);}
+
+/* ===== BUTTONS ===== */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 32px;border-radius:100px;
+  font-family:'Nunito',sans-serif;
+  font-size:1.05rem;font-weight:800;
+  cursor:pointer;border:none;
+  transition:all .2s;
+  text-decoration:none;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--pink));
+  color:#fff;
+  box-shadow:0 4px 20px rgba(124,58,237,.5);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,58,237,.7);}
+.btn-green{background:linear-gradient(135deg,var(--green),#059669);color:#fff;box-shadow:0 4px 16px rgba(16,185,129,.4);}
+.btn-green:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(16,185,129,.6);}
+.btn-outline{
+  background:transparent;
+  color:var(--accent2);
+  border:2px solid var(--accent);
+}
+.btn-outline:hover{background:rgba(124,58,237,.15);}
+.btn-yellow{background:linear-gradient(135deg,var(--yellow),var(--orange));color:#111;font-weight:900;box-shadow:0 4px 16px rgba(245,158,11,.4);}
+.btn-yellow:hover{transform:translateY(-2px);}
+
+/* ===== SECTION TITLE ===== */
+.section-header{text-align:center;margin-bottom:48px;}
+.section-badge{
+  display:inline-block;
+  padding:6px 18px;border-radius:100px;
+  font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:12px;
+}
+.badge-purple{background:rgba(124,58,237,.2);color:var(--accent2);border:1px solid rgba(124,58,237,.3);}
+.badge-green{background:rgba(16,185,129,.2);color:var(--green2);border:1px solid rgba(16,185,129,.3);}
+.badge-blue{background:rgba(59,130,246,.2);color:var(--blue2);border:1px solid rgba(59,130,246,.3);}
+.badge-yellow{background:rgba(245,158,11,.2);color:var(--yellow2);border:1px solid rgba(245,158,11,.3);}
+.badge-red{background:rgba(239,68,68,.2);color:var(--red2);border:1px solid rgba(239,68,68,.3);}
+.badge-pink{background:rgba(236,72,153,.2);color:#f9a8d4;border:1px solid rgba(236,72,153,.3);}
+.section-header h2{
+  font-size:clamp(1.6rem,4vw,2.5rem);
+  font-weight:900;
+  margin-bottom:12px;
+}
+.section-header p{color:var(--text2);font-size:1rem;max-width:600px;margin:0 auto;}
+
+/* ===== CARDS ===== */
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:28px;
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(124,58,237,.4);
+  box-shadow:var(--shadow),0 0 0 1px rgba(124,58,237,.2);
+}
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
+  width:100%;max-width:1100px;
+}
+.card-icon{font-size:2rem;margin-bottom:12px;}
+.card h3{font-size:1.15rem;font-weight:800;margin-bottom:8px;}
+.card p{color:var(--text2);font-size:.95rem;line-height:1.6;}
+
+/* ===== CODE BLOCK ===== */
+.code-wrapper{
+  background:#0d0d1f;
+  border:1px solid rgba(124,58,237,.3);
+  border-radius:12px;
+  overflow:hidden;
+  width:100%;max-width:700px;
+  margin:0 auto;
+  box-shadow:0 8px 32px rgba(0,0,0,.5),0 0 0 1px rgba(124,58,237,.1);
+}
+.code-header{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 16px;
+  background:rgba(255,255,255,.03);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.code-dot{width:12px;height:12px;border-radius:50%;}
+.code-dot:nth-child(1){background:#ff5f57;}
+.code-dot:nth-child(2){background:#ffbd2e;}
+.code-dot:nth-child(3){background:#28c840;}
+.code-title{color:var(--text3);font-size:.8rem;margin-left:8px;font-family:'Fira Code',monospace;}
+.code-body{
+  padding:20px;
+  font-family:'Fira Code',monospace;
+  font-size:.9rem;
+  line-height:1.8;
+  white-space:pre;
+  overflow-x:auto;
+}
+.kw{color:#c792ea;}
+.str{color:#c3e88d;}
+.num{color:#f78c6c;}
+.fn{color:#82aaff;}
+.cm{color:#546e7a;font-style:italic;}
+.op{color:#89ddff;}
+.var{color:#eeffff;}
+.out{color:#ffcb6b;}
+
+/* ===== LIFE EXAMPLE ===== */
+.life-card{
+  background:linear-gradient(135deg,rgba(124,58,237,.15),rgba(236,72,153,.1));
+  border:1px solid rgba(124,58,237,.3);
+  border-radius:16px;
+  padding:24px;
+  display:flex;align-items:flex-start;gap:16px;
+  max-width:600px;
+  margin:0 auto 32px;
+}
+.life-icon{font-size:2.5rem;flex-shrink:0;}
+.life-card h4{font-weight:800;margin-bottom:6px;font-size:1rem;}
+.life-card p{color:var(--text2);font-size:.9rem;line-height:1.6;}
+
+/* ===== RESULT BOX ===== */
+.result-box{
+  display:none;
+  margin:20px auto 0;
+  max-width:700px;
+  background:rgba(16,185,129,.1);
+  border:1px solid rgba(16,185,129,.3);
+  border-radius:12px;
+  padding:20px;
+  color:var(--green2);
+  font-family:'Fira Code',monospace;
+  font-size:.9rem;
+  line-height:1.8;
+}
+.result-box.show{display:block;animation:fadeIn .4s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* ===== IF DEMO ===== */
+.if-demo{
+  background:var(--card2);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:28px;
+  max-width:600px;
+  margin:0 auto;
+  width:100%;
+}
+.if-demo label{display:block;font-weight:700;margin-bottom:10px;color:var(--text2);}
+.if-demo input[type=range]{
+  width:100%;margin-bottom:8px;
+  accent-color:var(--accent);
+}
+.range-labels{display:flex;justify-content:space-between;font-size:.8rem;color:var(--text3);margin-bottom:16px;}
+.if-demo-result{
+  min-height:56px;
+  background:rgba(0,0,0,.3);
+  border-radius:10px;
+  padding:14px 18px;
+  font-family:'Fira Code',monospace;
+  font-size:.9rem;
+  color:var(--green2);
+  transition:all .3s;
+  display:flex;align-items:center;gap:10px;
+}
+
+/* ===== DECISION TREE ===== */
+.decision-tree{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:0;
+  max-width:500px;
+  margin:0 auto;
+  width:100%;
+}
+.dt-node{
+  background:var(--card2);
+  border:2px solid var(--border);
+  border-radius:12px;
+  padding:14px 24px;
+  text-align:center;
+  font-weight:700;
+  font-size:.95rem;
+  position:relative;
+  width:100%;max-width:320px;
+  transition:border-color .3s,box-shadow .3s;
+}
+.dt-node.highlight-if{border-color:var(--accent);box-shadow:0 0 16px rgba(124,58,237,.4);}
+.dt-node.highlight-elif{border-color:var(--blue);box-shadow:0 0 16px rgba(59,130,246,.4);}
+.dt-node.highlight-else{border-color:var(--green);box-shadow:0 0 16px rgba(16,185,129,.4);}
+.dt-diamond{
+  background:linear-gradient(135deg,rgba(124,58,237,.25),rgba(236,72,153,.15));
+  border:2px solid var(--accent);
+  border-radius:8px;
+  padding:14px 24px;
+  text-align:center;
+  font-weight:700;
+  font-size:.9rem;
+  transform:rotate(0deg);
+  position:relative;
+  width:100%;max-width:280px;
+  color:var(--accent2);
+}
+.dt-arrow{
+  width:2px;height:32px;
+  background:linear-gradient(to bottom,var(--border),rgba(124,58,237,.4));
+  position:relative;
+  margin:0 auto;
+}
+.dt-arrow::after{
+  content:'▼';
+  position:absolute;
+  bottom:-10px;left:50%;
+  transform:translateX(-50%);
+  color:rgba(124,58,237,.6);
+  font-size:.7rem;
+}
+.dt-branches{
+  display:flex;gap:16px;
+  width:100%;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.dt-branch{
+  flex:1;min-width:120px;max-width:200px;
+  text-align:center;
+}
+.dt-branch-label{
+  font-size:.75rem;font-weight:800;letter-spacing:.05em;
+  margin-bottom:6px;
+  padding:2px 10px;border-radius:100px;
+  display:inline-block;
+}
+.dt-yes{color:var(--green2);background:rgba(16,185,129,.15);}
+.dt-no{color:var(--red2);background:rgba(239,68,68,.15);}
+.dt-result{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px 16px;
+  font-size:.85rem;
+  font-weight:700;
+}
+
+/* ===== QUIZ ===== */
+.quiz-container{
+  width:100%;max-width:700px;
+}
+.quiz-progress{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:28px;
+}
+.quiz-bar-track{
+  flex:1;height:10px;
+  background:rgba(255,255,255,.1);
+  border-radius:100px;
+  overflow:hidden;
+}
+.quiz-bar-fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,var(--accent),var(--pink));
+  border-radius:100px;
+  transition:width .5s ease;
+}
+.quiz-count{font-size:.85rem;color:var(--text2);white-space:nowrap;font-weight:700;}
+.quiz-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:32px;
+  animation:slideUp .4s ease;
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.quiz-q{font-size:1.05rem;font-weight:700;line-height:1.6;margin-bottom:8px;}
+.quiz-code{
+  background:#0d0d1f;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:10px;
+  padding:16px;
+  font-family:'Fira Code',monospace;
+  font-size:.85rem;
+  line-height:1.7;
+  margin:16px 0 24px;
+  overflow-x:auto;
+}
+.quiz-options{display:flex;flex-direction:column;gap:12px;}
+.quiz-opt{
+  width:100%;
+  background:rgba(255,255,255,.04);
+  border:2px solid var(--border);
+  border-radius:12px;
+  padding:14px 20px;
+  text-align:left;
+  font-family:'Nunito',sans-serif;
+  font-size:.95rem;font-weight:700;
+  color:var(--text);
+  cursor:pointer;
+  transition:all .2s;
+  display:flex;align-items:center;gap:12px;
+}
+.quiz-opt:hover:not(:disabled){
+  border-color:var(--accent);
+  background:rgba(124,58,237,.1);
+  transform:translateX(4px);
+}
+.quiz-opt.correct{border-color:var(--green);background:rgba(16,185,129,.15);color:var(--green2);}
+.quiz-opt.wrong{border-color:var(--red);background:rgba(239,68,68,.1);color:var(--red2);}
+.quiz-opt:disabled{cursor:default;opacity:.7;}
+.opt-icon{font-size:1.1rem;flex-shrink:0;}
+.quiz-feedback{
+  margin-top:16px;
+  padding:12px 18px;
+  border-radius:10px;
+  font-weight:700;
+  display:none;
+  animation:fadeIn .3s ease;
+}
+.quiz-feedback.show{display:block;}
+.quiz-feedback.ok{background:rgba(16,185,129,.15);color:var(--green2);}
+.quiz-feedback.err{background:rgba(239,68,68,.1);color:var(--red2);}
+.quiz-next{margin-top:20px;}
+.quiz-score{
+  text-align:center;
+  padding:40px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  display:none;
+  animation:fadeIn .5s ease;
+}
+.score-circle{
+  width:120px;height:120px;
+  border-radius:50%;
+  background:conic-gradient(var(--accent) 0%, transparent 0%);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 20px;
+  position:relative;
+  font-size:1.8rem;font-weight:900;
+}
+.score-circle::before{
+  content:'';
+  position:absolute;
+  inset:8px;border-radius:50%;
+  background:var(--card);
+}
+.score-num{position:relative;z-index:1;}
+
+/* ===== WHILE ANIMATION ===== */
+.while-visual{
+  width:100%;max-width:560px;
+  margin:0 auto;
+}
+.while-track{
+  display:flex;flex-wrap:wrap;gap:10px;
+  padding:20px;
+  background:var(--card2);
+  border-radius:14px;
+  border:1px solid var(--border);
+  min-height:80px;
+  align-items:center;
+  margin-bottom:16px;
+}
+.while-item{
+  width:44px;height:44px;
+  border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--pink));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:.9rem;
+  opacity:0;transform:scale(.3);
+  transition:all .4s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 4px 12px rgba(124,58,237,.5);
+}
+.while-item.show{opacity:1;transform:scale(1);}
+.while-controls{display:flex;gap:12px;flex-wrap:wrap;}
+
+/* ===== TRAINER ===== */
+.trainer{
+  width:100%;max-width:680px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:28px;
+}
+.trainer label{font-weight:700;color:var(--text2);display:block;margin-bottom:8px;}
+.trainer input[type=number]{
+  width:100%;
+  background:var(--bg3);
+  border:2px solid var(--border);
+  border-radius:10px;
+  padding:12px 16px;
+  color:var(--text);
+  font-family:'Nunito',sans-serif;
+  font-size:1rem;
+  outline:none;
+  transition:border-color .2s;
+  margin-bottom:16px;
+}
+.trainer input:focus{border-color:var(--accent);}
+.trainer-output{
+  background:#0d0d1f;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:12px;
+  padding:20px;
+  font-family:'Fira Code',monospace;
+  font-size:.85rem;
+  line-height:1.8;
+  min-height:100px;
+  max-height:260px;
+  overflow-y:auto;
+  white-space:pre-wrap;
+  color:var(--green2);
+}
+.trainer-line{
+  opacity:0;transform:translateX(-10px);
+  transition:all .3s;
+}
+.trainer-line.show{opacity:1;transform:translateX(0);}
+
+/* ===== ERRORS ===== */
+.error-cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  gap:20px;
+  max-width:900px;
+  width:100%;
+}
+.error-card{
+  background:var(--card);
+  border:1px solid rgba(239,68,68,.25);
+  border-radius:16px;
+  padding:24px;
+}
+.error-card h3{color:var(--red2);font-size:1rem;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.error-card .code-wrapper{margin:12px 0;}
+.error-tip{
+  background:rgba(16,185,129,.1);
+  border:1px solid rgba(16,185,129,.25);
+  border-radius:10px;
+  padding:12px 16px;
+  color:var(--green2);
+  font-size:.85rem;
+  margin-top:12px;
+}
+
+/* ===== SUMMARY ===== */
+.summary-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+  max-width:900px;width:100%;
+  margin-bottom:40px;
+}
+.summary-item{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px;
+  display:flex;align-items:flex-start;gap:14px;
+}
+.summary-check{
+  width:32px;height:32px;min-width:32px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--green),#059669);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;
+  box-shadow:0 4px 12px rgba(16,185,129,.4);
+}
+.summary-item h4{font-weight:800;font-size:.95rem;margin-bottom:4px;}
+.summary-item p{color:var(--text2);font-size:.85rem;}
+
+/* ===== CERTIFICATE ===== */
+.cert-form{
+  display:flex;flex-direction:column;
+  align-items:center;gap:16px;
+  margin-bottom:32px;
+}
+.cert-input{
+  background:var(--card);
+  border:2px solid var(--border);
+  border-radius:12px;
+  padding:14px 20px;
+  color:var(--text);
+  font-family:'Nunito',sans-serif;
+  font-size:1.05rem;
+  width:100%;max-width:380px;
+  outline:none;
+  text-align:center;
+  transition:border-color .2s;
+}
+.cert-input:focus{border-color:var(--accent);}
+#cert-canvas{
+  display:block;
+  border-radius:12px;
+  max-width:100%;
+  box-shadow:var(--shadow);
+  border:1px solid var(--border);
+}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal{
+  opacity:0;transform:translateY(30px);
+  transition:opacity .6s ease,transform .6s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ===== TYPEWRITER ===== */
+.typewriter{
+  border-right:2px solid var(--accent2);
+  animation:blink .7s infinite;
+}
+@keyframes blink{50%{border-color:transparent;}}
+
+/* ===== TOOLTIP ===== */
+.tooltip{position:relative;display:inline-block;}
+.tooltip .tip{
+  visibility:hidden;opacity:0;
+  background:var(--card2);
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:8px;
+  padding:6px 12px;
+  font-size:.8rem;
+  position:absolute;
+  bottom:calc(100% + 8px);left:50%;
+  transform:translateX(-50%);
+  white-space:nowrap;
+  transition:opacity .2s;
+  z-index:10;
+}
+.tooltip:hover .tip{visibility:visible;opacity:1;}
+
+/* ===== GLOW DIVIDER ===== */
+.glow-line{
+  width:100%;max-width:200px;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  margin:0 auto 48px;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:640px){
+  nav{padding:10px 16px;}
+  .nav-dots{display:none;}
+  section{padding:80px 16px 50px;}
+  .code-body{font-size:.78rem;}
+  .quiz-card{padding:20px;}
+  .trainer{padding:20px;}
+  .dt-branches{flex-direction:column;align-items:center;}
+}
+
+/* ===== CONFETTI ===== */
+.confetti-piece{
+  position:fixed;
+  width:10px;height:10px;
+  top:-10px;
+  animation:confettiFall linear forwards;
+  z-index:9999;
+  border-radius:2px;
+}
+@keyframes confettiFall{
+  to{transform:translateY(110vh) rotate(720deg);opacity:0;}
+}
+
+/* ===== BOUNCY NUMBERS ===== */
+@keyframes bounceIn{
+  0%{transform:scale(0) rotate(-10deg);}
+  60%{transform:scale(1.15) rotate(3deg);}
+  100%{transform:scale(1) rotate(0deg);}
+}
+.bounce-in{animation:bounceIn .5s cubic-bezier(.34,1.56,.64,1) forwards;}
+
+/* ===== FLIP CARD ===== */
+.flip-scene{perspective:800px;cursor:pointer;width:280px;height:160px;}
+.flip-card{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .6s;}
+.flip-scene:hover .flip-card{transform:rotateY(180deg);}
+.flip-front,.flip-back{
+  position:absolute;inset:0;
+  backface-visibility:hidden;
+  border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:8px;
+  padding:16px;text-align:center;
+  border:1px solid var(--border);
+}
+.flip-front{background:var(--card);}
+.flip-back{background:linear-gradient(135deg,rgba(124,58,237,.3),rgba(236,72,153,.2));transform:rotateY(180deg);}
+.flip-label{font-size:.7rem;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.1em;}
+.flip-content{font-weight:800;font-size:1rem;}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav>
+  <div class="nav-logo">🐍 PyKids</div>
+  <div class="nav-progress">
+    <div class="nav-dots" id="navDots"></div>
+    <span id="navLabel" style="font-size:.8rem;color:var(--text2);">Старт</span>
+  </div>
+</nav>
+
+<!-- ===== SECTION 1: HERO ===== -->
+<section id="s1" class="hero">
+  <span class="hero-emoji">🐍</span>
+  <h1>Условные операторы<br>и циклы в Python</h1>
+  <p>Научись думать как компьютер! Узнай, как Python принимает решения и повторяет действия снова и снова.</p>
+  <div class="tags">
+    <span class="tag tag-purple">if / elif / else</span>
+    <span class="tag tag-green">while</span>
+    <span class="tag tag-yellow">9–15 лет</span>
+    <span class="tag tag-blue">10 вопросов викторины</span>
+  </div>
+  <button class="btn btn-primary" onclick="scrollToSection('s2')">
+    Начать обучение 🚀
+  </button>
+</section>
+
+<!-- ===== SECTION 2: IF ===== -->
+<section id="s2">
+  <div class="section-header reveal">
+    <div class="section-badge badge-purple">Раздел 1</div>
+    <h2>🤔 Что такое <span style="color:var(--accent2)">if</span>?</h2>
+    <p>if — это условие. Программа спрашивает: «Это правда?» Если да — выполняет код.</p>
+  </div>
+
+  <div class="life-card reveal">
+    <div class="life-icon">☔</div>
+    <div>
+      <h4>Пример из жизни:</h4>
+      <p>Если на улице дождь — возьми зонтик. Если нет дождя — идёшь без зонтика. Вот и всё!</p>
+    </div>
+  </div>
+
+  <div class="code-wrapper reveal" style="margin-bottom:20px;">
+    <div class="code-header">
+      <span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span>
+      <span class="code-title">if_example.py</span>
+    </div>
+    <div class="code-body" id="code-if"></div>
+  </div>
+
+  <div style="text-align:center;" class="reveal">
+    <button class="btn btn-green" onclick="showResult('res-if')">▶ Показать результат</button>
+  </div>
+  <div class="result-box" id="res-if">
+    <span style="color:var(--text2)">→ Вывод:</span><br>
+    <span class="out">На улице тепло. Ура! 🌞</span>
+  </div>
+
+  <div class="glow-line" style="margin-top:48px;"></div>
+
+  <!-- Interactive range -->
+  <div class="if-demo reveal" style="margin-top:24px;">
+    <label>🌡️ Выбери температуру: <strong id="tempVal" style="color:var(--accent2)">20°C</strong></label>
+    <input type="range" min="-20" max="40" value="20" id="tempRange" oninput="updateTempDemo(this.value)">
+    <div class="range-labels"><span>-20°C 🥶</span><span>0°C</span><span>20°C</span><span>40°C 🔥</span></div>
+    <div class="if-demo-result" id="ifDemoResult">
+      <span>🌡️</span><span>На улице тепло. Ура! 🌞</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 3: ELSE ===== -->
+<section id="s3">
+  <div class="section-header reveal">
+    <div class="section-badge badge-blue">Раздел 2</div>
+    <h2>↩️ Что такое <span style="color:var(--blue2)">else</span>?</h2>
+    <p>else — это «иначе». Когда условие if НЕ выполняется — выполняется else.</p>
+  </div>
+
+  <div class="cards-grid reveal" style="max-width:700px;margin-bottom:32px;">
+    <div class="card" style="border-color:rgba(124,58,237,.3)">
+      <div class="card-icon">✅</div>
+      <h3>if — условие истинно</h3>
+      <p>Python проверяет условие. Если оно <strong style="color:var(--green2)">True</strong> — выполняет блок if.</p>
+    </div>
+    <div class="card" style="border-color:rgba(59,130,246,.3)">
+      <div class="card-icon">🔄</div>
+      <h3>else — условие ложно</h3>
+      <p>Если условие <strong style="color:var(--red2)">False</strong> — Python пропускает if и выполняет else.</p>
+    </div>
+  </div>
+
+  <div class="code-wrapper reveal" style="margin-bottom:20px;">
+    <div class="code-header">
+      <span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span>
+      <span class="code-title">if_else.py</span>
+    </div>
+    <div class="code-body" id="code-else"></div>
+  </div>
+  <div style="text-align:center;" class="reveal">
+    <button class="btn btn-green" onclick="showResult('res-else')">▶ Показать результат</button>
+  </div>
+  <div class="result-box" id="res-else">
+    <span style="color:var(--text2)">→ Вывод:</span><br>
+    <span class="out">Ты не вошёл в систему. 🔒<br>Пожалуйста, введи пароль.</span>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:36px;" class="reveal">
+    <div class="flip-scene">
+      <div class="flip-card">
+        <div class="flip-front">
+          <span style="font-size:2rem">🔑</span>
+          <div class="flip-label">Наведи мышь</div>
+          <div class="flip-content">Условие: пароль == "1234"</div>
+        </div>
+        <div class="flip-back">
+          <span style="font-size:1.5rem">✅</span>
+          <div class="flip-content" style="color:var(--green2)">True → Добро пожаловать!</div>
+        </div>
+      </div>
+    </div>
+    <div class="flip-scene">
+      <div class="flip-card">
+        <div class="flip-front">
+          <span style="font-size:2rem">❌</span>
+          <div class="flip-label">Наведи мышь</div>
+          <div class="flip-content">Условие: пароль == "abcd"</div>
+        </div>
+        <div class="flip-back">
+          <span style="font-size:1.5rem">🔒</span>
+          <div class="flip-content" style="color:var(--red2)">False → Ошибка!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 4: ELIF ===== -->
+<section id="s4">
+  <div class="section-header reveal">
+    <div class="section-badge badge-yellow">Раздел 3</div>
+    <h2>🔀 Что такое <span style="color:var(--yellow2)">elif</span>?</h2>
+    <p>elif = «else if». Когда нужно проверить несколько условий по очереди.</p>
+  </div>
+
+  <div class="code-wrapper reveal" style="margin-bottom:32px;">
+    <div class="code-header">
+      <span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span>
+      <span class="code-title">elif_example.py</span>
+    </div>
+    <div class="code-body" id="code-elif"></div>
+  </div>
+
+  <!-- Decision tree -->
+  <div class="decision-tree reveal">
+    <div class="dt-node" style="background:linear-gradient(135deg,rgba(245,158,11,.2),rgba(249,115,22,.1));border-color:var(--yellow);color:var(--yellow2);font-size:1rem;">
+      🎯 Начало: проверяем оценку
+    </div>
+    <div class="dt-arrow"></div>
+    <div class="dt-diamond">оценка >= 90?</div>
+    <div class="dt-arrow"></div>
+    <div class="dt-branches">
+      <div class="dt-branch">
+        <div class="dt-branch-label dt-yes">✅ Да</div>
+        <div class="dt-result" style="border-color:rgba(16,185,129,.3);color:var(--green2)">⭐ Отлично!</div>
+      </div>
+      <div class="dt-branch">
+        <div class="dt-branch-label dt-no">❌ Нет</div>
+        <div class="dt-result" style="border-color:var(--border)">→ elif оценка >= 70?</div>
+      </div>
+    </div>
+    <div class="dt-arrow" style="margin-top:8px;"></div>
+    <div class="dt-branches">
+      <div class="dt-branch">
+        <div class="dt-branch-label dt-yes">✅ Да</div>
+        <div class="dt-result" style="border-color:rgba(59,130,246,.3);color:var(--blue2)">👍 Хорошо!</div>
+      </div>
+      <div class="dt-branch">
+        <div class="dt-branch-label dt-no">❌ Нет</div>
+        <div class="dt-result" style="border-color:rgba(239,68,68,.3);color:var(--red2)">else → 📚 Учись!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 5: QUIZ IF/ELIF/ELSE ===== -->
+<section id="s5">
+  <div class="section-header reveal">
+    <div class="section-badge badge-pink">Раздел 4</div>
+    <h2>🧩 Практика: if / elif / else</h2>
+    <p>Проверь, что запомнил. Выбери правильный ответ!</p>
+  </div>
+
+  <div class="card reveal" style="max-width:680px;width:100%;">
+    <div id="mini-quiz"></div>
+  </div>
+</section>
+
+<!-- ===== SECTION 6: WHILE ===== -->
+<section id="s6">
+  <div class="section-header reveal">
+    <div class="section-badge badge-green">Раздел 5</div>
+    <h2>🔁 Что такое <span style="color:var(--green2)">while</span>?</h2>
+    <p>while — это цикл. Пока условие истинно — блок кода повторяется снова и снова!</p>
+  </div>
+
+  <div class="life-card reveal">
+    <div class="life-icon">🎮</div>
+    <div>
+      <h4>Пример из жизни:</h4>
+      <p><strong>Пока</strong> у тебя есть жизни в игре — продолжай играть. Как только жизни закончатся — игра остановится.</p>
+    </div>
+  </div>
+
+  <!-- While animation -->
+  <div class="while-visual reveal" style="margin-bottom:28px;">
+    <p style="text-align:center;color:var(--text2);margin-bottom:12px;font-size:.9rem;">
+      Цикл: <code style="color:var(--green2);background:rgba(16,185,129,.1);padding:2px 8px;border-radius:6px;">while число &lt; 10: добавить элемент</code>
+    </p>
+    <div class="while-track" id="whileTrack"></div>
+    <div class="while-controls">
+      <button class="btn btn-green" onclick="runWhileAnim()" id="whileBtn">▶ Запустить цикл</button>
+      <button class="btn btn-outline" onclick="resetWhileAnim()">↺ Сбросить</button>
+    </div>
+  </div>
+
+  <div class="code-wrapper reveal">
+    <div class="code-header">
+      <span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span>
+      <span class="code-title">while_example.py</span>
+    </div>
+    <div class="code-body" id="code-while"></div>
+  </div>
+</section>
+
+<!-- ===== SECTION 7: TRAINER ===== -->
+<section id="s7">
+  <div class="section-header reveal">
+    <div class="section-badge badge-blue">Раздел 6</div>
+    <h2>⚙️ Интерактивный тренажёр</h2>
+    <p>Введи число и посмотри, как работает цикл while в реальном времени!</p>
+  </div>
+
+  <div class="trainer reveal">
+    <label>Введи максимальное число (от 1 до 20):</label>
+    <input type="number" id="trainerNum" min="1" max="20" value="5" placeholder="Введи число...">
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
+      <button class="btn btn-primary" onclick="runTrainer()">▶ Запустить</button>
+      <button class="btn btn-outline" onclick="clearTrainer()">🗑️ Очистить</button>
+    </div>
+    <div class="trainer-output" id="trainerOutput">
+      <span style="color:var(--text3)">// Вывод появится здесь...</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 8: ERRORS ===== -->
+<section id="s8">
+  <div class="section-header reveal">
+    <div class="section-badge badge-red">Раздел 7</div>
+    <h2>⚠️ Частые ошибки</h2>
+    <p>Даже опытные программисты делают ошибки. Запомни самые частые!</p>
+  </div>
+
+  <div class="error-cards reveal">
+    <div class="error-card">
+      <h3>♾️ Бесконечный цикл</h3>
+      <p style="color:var(--text2);font-size:.9rem;margin-bottom:12px;">Если условие while никогда не станет ложным — цикл не остановится!</p>
+      <div class="code-wrapper">
+        <div class="code-header"><span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span><span class="code-title">❌ Ошибка</span></div>
+        <div class="code-body"><span class="kw">x</span> <span class="op">=</span> <span class="num">0</span>
+<span class="kw">while</span> x <span class="op">&lt;</span> <span class="num">10</span><span class="op">:</span>
+    <span class="fn">print</span>(<span class="str">"Привет!"</span>)
+    <span class="cm"># x не меняется!</span>
+    <span class="cm"># Цикл бесконечен ♾️</span></div>
+      </div>
+      <div class="code-wrapper" style="margin-top:12px;">
+        <div class="code-header"><span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span><span class="code-title">✅ Правильно</span></div>
+        <div class="code-body"><span class="var">x</span> <span class="op">=</span> <span class="num">0</span>
+<span class="kw">while</span> x <span class="op">&lt;</span> <span class="num">10</span><span class="op">:</span>
+    <span class="fn">print</span>(<span class="str">"Привет!"</span>)
+    x <span class="op">+=</span> <span class="num">1</span>  <span class="cm"># x растёт ✅</span></div>
+      </div>
+      <div class="error-tip">💡 Всегда меняй переменную внутри цикла!</div>
+    </div>
+
+    <div class="error-card">
+      <h3>🔤 Неверный отступ</h3>
+      <p style="color:var(--text2);font-size:.9rem;margin-bottom:12px;">Python использует пробелы для определения блоков кода. Без отступа — ошибка!</p>
+      <div class="code-wrapper">
+        <div class="code-header"><span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span><span class="code-title">❌ Ошибка</span></div>
+        <div class="code-body"><span class="kw">if</span> <span class="num">5</span> <span class="op">&gt;</span> <span class="num">3</span><span class="op">:</span>
+<span class="fn">print</span>(<span class="str">"Пять больше!"</span>)
+<span class="cm"># IndentationError! ❌</span></div>
+      </div>
+      <div class="code-wrapper" style="margin-top:12px;">
+        <div class="code-header"><span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span><span class="code-title">✅ Правильно</span></div>
+        <div class="code-body"><span class="kw">if</span> <span class="num">5</span> <span class="op">&gt;</span> <span class="num">3</span><span class="op">:</span>
+    <span class="fn">print</span>(<span class="str">"Пять больше!"</span>)
+    <span class="cm"># 4 пробела ✅</span></div>
+      </div>
+      <div class="error-tip">💡 Используй 4 пробела или Tab для отступов!</div>
+    </div>
+
+    <div class="error-card">
+      <h3>🟰 = вместо ==</h3>
+      <p style="color:var(--text2);font-size:.9rem;margin-bottom:12px;">= присваивает значение. == сравнивает. Не путай их!</p>
+      <div class="code-wrapper">
+        <div class="code-header"><span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span><span class="code-title">❌ Ошибка</span></div>
+        <div class="code-body"><span class="var">имя</span> <span class="op">=</span> <span class="str">"Алиса"</span>
+<span class="kw">if</span> имя <span class="op">=</span> <span class="str">"Алиса"</span><span class="op">:</span>  <span class="cm"># ❌</span>
+    <span class="fn">print</span>(<span class="str">"Привет!"</span>)</div>
+      </div>
+      <div class="code-wrapper" style="margin-top:12px;">
+        <div class="code-header"><span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span><span class="code-title">✅ Правильно</span></div>
+        <div class="code-body"><span class="var">имя</span> <span class="op">=</span> <span class="str">"Алиса"</span>
+<span class="kw">if</span> имя <span class="op">==</span> <span class="str">"Алиса"</span><span class="op">:</span>  <span class="cm"># ✅</span>
+    <span class="fn">print</span>(<span class="str">"Привет!"</span>)</div>
+      </div>
+      <div class="error-tip">💡 Запомни: = это «дать значение», == это «сравнить»!</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 9: QUIZ ===== -->
+<section id="s9">
+  <div class="section-header reveal">
+    <div class="section-badge badge-purple">Раздел 8</div>
+    <h2>🏆 Большая Викторина</h2>
+    <p>10 вопросов на всё, что ты изучил. Удачи! 🍀</p>
+  </div>
+
+  <div class="quiz-container reveal">
+    <div class="quiz-progress">
+      <div class="quiz-bar-track"><div class="quiz-bar-fill" id="quizBarFill"></div></div>
+      <div class="quiz-count" id="quizCount">0 / 10</div>
+    </div>
+    <div id="quizArea"></div>
+    <div class="quiz-score" id="quizScore">
+      <div class="score-circle" id="scoreCircle"><span class="score-num" id="scoreNum">0/10</span></div>
+      <h2 id="scoreTitle" style="margin-bottom:8px;">Результат</h2>
+      <p id="scoreMsg" style="color:var(--text2);margin-bottom:28px;"></p>
+      <button class="btn btn-primary" onclick="restartQuiz()">🔄 Пройти снова</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 10: SUMMARY ===== -->
+<section id="s10">
+  <div class="section-header reveal">
+    <div class="section-badge badge-green">Финал!</div>
+    <h2>🎓 Что ты изучил?</h2>
+    <p>Ты прошёл весь курс! Посмотри, что теперь умеешь.</p>
+  </div>
+
+  <div class="summary-grid reveal">
+    <div class="summary-item">
+      <div class="summary-check">✓</div>
+      <div><h4>Условие if</h4><p>Проверяет условие и выполняет код если оно истинно</p></div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-check">✓</div>
+      <div><h4>Альтернатива else</h4><p>Выполняется когда условие if ложно</p></div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-check">✓</div>
+      <div><h4>Цепочка elif</h4><p>Проверяет несколько условий по очереди</p></div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-check">✓</div>
+      <div><h4>Цикл while</h4><p>Повторяет действия пока условие остаётся истинным</p></div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-check">✓</div>
+      <div><h4>Частые ошибки</h4><p>Знаешь как избежать бесконечных циклов и плохих отступов</p></div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-check">✓</div>
+      <div><h4>Викторина пройдена!</h4><p>Проверил свои знания на практике</p></div>
+    </div>
+  </div>
+
+  <!-- Certificate -->
+  <div class="reveal" style="text-align:center;width:100%;max-width:800px;">
+    <h3 style="font-size:1.3rem;font-weight:800;margin-bottom:20px;">🏅 Получи сертификат</h3>
+    <div class="cert-form">
+      <input class="cert-input" type="text" id="certName" placeholder="Введи своё имя..." maxlength="30">
+      <button class="btn btn-yellow" onclick="generateCert()">🎖️ Создать сертификат</button>
+    </div>
+    <canvas id="cert-canvas" width="800" height="560" style="display:none;"></canvas>
+    <div id="certActions" style="display:none;margin-top:16px;">
+      <button class="btn btn-primary" onclick="downloadCert()">⬇️ Скачать PNG</button>
+    </div>
+  </div>
+
+  <div style="margin-top:60px;text-align:center;color:var(--text3);font-size:.9rem;" class="reveal">
+    <p>Сделано с ❤️ для юных программистов · PyKids 2025</p>
+    <p style="margin-top:4px;">🐍 Python — самый дружелюбный язык в мире!</p>
+  </div>
+</section>
+
+<script>
+// ===== DATA =====
+const sections = ['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10'];
+const sectionNames = ['Старт','if','else','elif','Практика','while','Тренажёр','Ошибки','Викторина','Итоги'];
+
+// ===== NAV DOTS =====
+const navDots = document.getElementById('navDots');
+const navLabel = document.getElementById('navLabel');
+sections.forEach((id,i)=>{
+  const d = document.createElement('div');
+  d.className='nav-dot';
+  d.id='dot-'+i;
+  d.title=sectionNames[i];
+  d.onclick=()=>scrollToSection(id);
+  navDots.appendChild(d);
+});
+
+// ===== PROGRESS =====
+function updateProgress(){
+  const scrollTop = window.scrollY;
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docH > 0 ? (scrollTop/docH)*100 : 0;
+  document.getElementById('progress-bar').style.width = pct+'%';
+
+  let activeIdx = 0;
+  sections.forEach((id,i)=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    const rect = el.getBoundingClientRect();
+    if(rect.top <= window.innerHeight*0.5) activeIdx = i;
+  });
+  sections.forEach((_,i)=>{
+    const dot = document.getElementById('dot-'+i);
+    if(!dot) return;
+    dot.classList.remove('done','active');
+    if(i < activeIdx) dot.classList.add('done');
+    else if(i === activeIdx) dot.classList.add('active');
+  });
+  navLabel.textContent = sectionNames[activeIdx];
+}
+window.addEventListener('scroll', updateProgress, {passive:true});
+
+// ===== SCROLL REVEAL =====
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+
+function scrollToSection(id){
+  document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+}
+
+// ===== CODE CONTENT =====
+const codes = {
+  'code-if': `<span class="cm"># Проверяем температуру</span>
+<span class="var">температура</span> <span class="op">=</span> <span class="num">25</span>
+
+<span class="kw">if</span> температура <span class="op">&gt;</span> <span class="num">20</span><span class="op">:</span>
+    <span class="fn">print</span>(<span class="str">"На улице тепло. Ура! 🌞"</span>)`,
+
+  'code-else': `<span class="cm"># Проверяем пароль</span>
+<span class="var">пароль</span> <span class="op">=</span> <span class="str">"abcd"</span>
+
+<span class="kw">if</span> пароль <span class="op">==</span> <span class="str">"1234"</span><span class="op">:</span>
+    <span class="fn">print</span>(<span class="str">"Добро пожаловать! 👋"</span>)
+<span class="kw">else</span><span class="op">:</span>
+    <span class="fn">print</span>(<span class="str">"Ты не вошёл в систему. 🔒"</span>)
+    <span class="fn">print</span>(<span class="str">"Пожалуйста, введи пароль."</span>)`,
+
+  'code-elif': `<span class="cm"># Оцениваем результат теста</span>
+<span class="var">оценка</span> <span class="op">=</span> <span class="num">75</span>
+
+<span class="kw">if</span> оценка <span class="op">&gt;=</span> <span class="num">90</span><span class="op">:</span>
+    <span class="fn">print</span>(<span class="str">"⭐ Отлично!"</span>)
+<span class="kw">elif</span> оценка <span class="op">&gt;=</span> <span class="num">70</span><span class="op">:</span>
+    <span class="fn">print</span>(<span class="str">"👍 Хорошо!"</span>)
+<span class="kw">elif</span> оценка <span class="op">&gt;=</span> <span class="num">50</span><span class="op">:</span>
+    <span class="fn">print</span>(<span class="str">"😐 Удовлетворительно"</span>)
+<span class="kw">else</span><span class="op">:</span>
+    <span class="fn">print</span>(<span class="str">"📚 Нужно ещё учиться!"</span>)`,
+
+  'code-while': `<span class="cm"># Считаем от 1 до 5</span>
+<span class="var">число</span> <span class="op">=</span> <span class="num">1</span>
+
+<span class="kw">while</span> число <span class="op">&lt;=</span> <span class="num">5</span><span class="op">:</span>
+    <span class="fn">print</span>(<span class="str">"Шаг:"</span>, число)
+    число <span class="op">+=</span> <span class="num">1</span>
+
+<span class="fn">print</span>(<span class="str">"🏁 Цикл завершён!"</span>)`
+};
+
+// Typewriter effect for code blocks
+function typeCode(id, html){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.innerHTML = html;
+}
+
+// Init all code blocks
+Object.entries(codes).forEach(([id,html])=>typeCode(id,html));
+
+// ===== SHOW RESULT =====
+function showResult(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.classList.add('show');
+}
+
+// ===== TEMP DEMO =====
+function updateTempDemo(val){
+  document.getElementById('tempVal').textContent = val+'°C';
+  const res = document.getElementById('ifDemoResult');
+  const n = parseInt(val);
+  let msg, icon;
+  if(n > 25){msg='Очень жарко! Возьми воду. 🥵';icon='🌡️';}
+  else if(n > 15){msg='На улице тепло. Ура! 🌞';icon='☀️';}
+  else if(n > 5){msg='Прохладно. Возьми куртку. 🧥';icon='🍂';}
+  else if(n > -5){msg='Холодно! Надень пальто. 🧣';icon='❄️';}
+  else{msg='Очень холодно! Оставайся дома. 🥶';icon='⛄';}
+  res.innerHTML=`<span>${icon}</span><span>${msg}</span>`;
+}
+
+// ===== WHILE ANIMATION =====
+let whileRunning = false;
+function runWhileAnim(){
+  if(whileRunning) return;
+  whileRunning = true;
+  const track = document.getElementById('whileTrack');
+  const btn = document.getElementById('whileBtn');
+  btn.textContent = '⏳ Выполняется...';
+  btn.disabled = true;
+  track.innerHTML = '';
+  let i = 0;
+  function step(){
+    if(i >= 10){
+      btn.textContent = '✅ Готово!';
+      whileRunning = false;
+      return;
+    }
+    const item = document.createElement('div');
+    item.className='while-item';
+    item.textContent = i+1;
+    track.appendChild(item);
+    requestAnimationFrame(()=>{
+      requestAnimationFrame(()=>item.classList.add('show'));
+    });
+    i++;
+    setTimeout(step, 300);
+  }
+  step();
+}
+function resetWhileAnim(){
+  whileRunning = false;
+  document.getElementById('whileTrack').innerHTML='';
+  const btn = document.getElementById('whileBtn');
+  btn.textContent='▶ Запустить цикл';
+  btn.disabled=false;
+}
+
+// ===== TRAINER =====
+async function runTrainer(){
+  const n = parseInt(document.getElementById('trainerNum').value);
+  const out = document.getElementById('trainerOutput');
+  if(isNaN(n)||n<1||n>20){
+    out.innerHTML='<span style="color:var(--red2)">⚠️ Введи число от 1 до 20</span>';
+    return;
+  }
+  out.innerHTML='';
+  let i = 1;
+  async function addLine(){
+    if(i > n){
+      const fin = document.createElement('div');
+      fin.className='trainer-line';
+      fin.innerHTML=`<span style="color:var(--yellow2)">🏁 while завершён! Цикл выполнился ${n} раз</span>`;
+      out.appendChild(fin);
+      requestAnimationFrame(()=>requestAnimationFrame(()=>fin.classList.add('show')));
+      return;
+    }
+    const line = document.createElement('div');
+    line.className='trainer-line';
+    const bar = '█'.repeat(i)+' '.repeat(n-i);
+    const pct = Math.round((i/n)*100);
+    line.innerHTML=`<span style="color:var(--text2)">шаг ${String(i).padStart(2,' ')}:</span> <span style="color:var(--accent2)">${bar}</span> <span style="color:var(--green2)">${pct}%</span>  <span style="color:var(--yellow2)">число = ${i}</span>`;
+    out.appendChild(line);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>line.classList.add('show')));
+    out.scrollTop = out.scrollHeight;
+    i++;
+    await new Promise(r=>setTimeout(r,200));
+    addLine();
+  }
+  addLine();
+}
+function clearTrainer(){
+  document.getElementById('trainerOutput').innerHTML='<span style="color:var(--text3)">// Вывод появится здесь...</span>';
+}
+
+// ===== MINI QUIZ (section 5) =====
+const miniQuestions = [
+  {
+    q:'Что напечатает этот код?',
+    code:`x = 10\nif x > 5:\n    print("Большое")\nelse:\n    print("Маленькое")`,
+    opts:['Маленькое','Большое','Ошибка','Ничего'],
+    ans:1,
+    exp:'10 > 5 — истина, поэтому выполняется if → "Большое"'
+  },
+  {
+    q:'Когда выполняется блок else?',
+    code:``,
+    opts:['Всегда','Когда if истинен','Когда if ложен','Никогда'],
+    ans:2,
+    exp:'else выполняется только когда условие if ложно (False)'
+  },
+  {
+    q:'Сколько elif можно использовать после if?',
+    code:``,
+    opts:['Только один','Только два','Максимум 5','Сколько угодно'],
+    ans:3,
+    exp:'После if можно написать столько elif, сколько нужно!'
+  }
+];
+let miniCurrent = 0, miniAnswered = false;
+
+function renderMiniQuiz(){
+  const container = document.getElementById('mini-quiz');
+  if(miniCurrent >= miniQuestions.length){
+    container.innerHTML=`<div style="text-align:center;padding:20px;">
+      <div style="font-size:3rem;margin-bottom:12px;">🎉</div>
+      <h3 style="font-weight:900;margin-bottom:8px;">Мини-практика пройдена!</h3>
+      <p style="color:var(--text2);">Отлично! Теперь попробуй большую викторину из 10 вопросов.</p>
+    </div>`;
+    return;
+  }
+  const q = miniQuestions[miniCurrent];
+  miniAnswered = false;
+  container.innerHTML=`
+    <div style="font-size:.8rem;color:var(--text3);margin-bottom:12px;font-weight:700;">Вопрос ${miniCurrent+1} из ${miniQuestions.length}</div>
+    <div style="font-size:1rem;font-weight:700;margin-bottom:${q.code?'0':'20px'}">${q.q}</div>
+    ${q.code?`<div class="quiz-code" id="mqCode">${formatCode(q.code)}</div>`:''}
+    <div style="display:flex;flex-direction:column;gap:10px;" id="mqOpts"></div>
+    <div class="quiz-feedback" id="mqFb"></div>
+    <div id="mqNext" style="margin-top:16px;display:none;">
+      <button class="btn btn-primary" onclick="miniNext()">${miniCurrent<miniQuestions.length-1?'Следующий →':'Завершить ✅'}</button>
+    </div>`;
+  const optsEl = document.getElementById('mqOpts');
+  q.opts.forEach((o,i)=>{
+    const btn = document.createElement('button');
+    btn.className='quiz-opt';
+    btn.innerHTML=`<span class="opt-icon">${['🅐','🅑','🅒','🅓'][i]}</span>${o}`;
+    btn.onclick=()=>miniAnswer(i,btn);
+    optsEl.appendChild(btn);
+  });
+}
+function miniAnswer(idx,btn){
+  if(miniAnswered) return;
+  miniAnswered=true;
+  const q=miniQuestions[miniCurrent];
+  const opts=document.querySelectorAll('#mqOpts .quiz-opt');
+  opts.forEach(b=>b.disabled=true);
+  const fb=document.getElementById('mqFb');
+  if(idx===q.ans){
+    btn.classList.add('correct');
+    fb.className='quiz-feedback show ok';
+    fb.textContent='✅ Правильно! '+q.exp;
+  } else {
+    btn.classList.add('wrong');
+    opts[q.ans].classList.add('correct');
+    fb.className='quiz-feedback show err';
+    fb.textContent='❌ Неверно. '+q.exp;
+  }
+  document.getElementById('mqNext').style.display='block';
+}
+function miniNext(){miniCurrent++;renderMiniQuiz();}
+renderMiniQuiz();
+
+// ===== MAIN QUIZ =====
+const quizData = [
+  {q:'Что выполняется, если условие if истинно?',code:'',opts:['Блок else','Блок if','Никакой блок','elif блок'],ans:1,exp:'Блок if выполняется когда условие True.'},
+  {q:'Что напечатает код?',code:`оценка = 85\nif оценка >= 90:\n    print("Отлично")\nelif оценка >= 70:\n    print("Хорошо")\nelse:\n    print("Учись!")`,opts:['Отлично','Хорошо','Учись!','Ничего'],ans:1,exp:'85 >= 90 — ложь; 85 >= 70 — истина → "Хорошо"'},
+  {q:'Что будет если забыть изменять переменную в while?',code:'',opts:['Программа завершится','Возникнет ошибка','Бесконечный цикл','Код выполнится один раз'],ans:2,exp:'Без изменения переменной условие всегда истинно → бесконечный цикл.'},
+  {q:'Какой символ используется для сравнения в Python?',code:'',opts:['=','=>','==','!='],ans:2,exp:'== используется для сравнения. = это присваивание.'},
+  {q:'Что напечатает код?',code:`i = 0\nwhile i < 3:\n    print(i)\n    i += 1`,opts:['0 1 2 3','1 2 3','0 1 2','0'],ans:2,exp:'Цикл идёт пока i < 3: печатает 0, 1, 2 (при i=3 цикл стопорится).'},
+  {q:'Что означает "elif"?',code:'',opts:['Только else','else if — ещё одно условие','Конец программы','Специальная функция'],ans:1,exp:'elif = "else if" — проверка ещё одного условия.'},
+  {q:'Сколько else можно написать после if?',code:'',opts:['Сколько угодно','Два','Один','Ноль'],ans:2,exp:'После if может быть только один блок else.'},
+  {q:'Что напечатает код?',code:`x = 0\nif x:\n    print("A")\nelse:\n    print("B")`,opts:['A','B','A B','Ошибка'],ans:1,exp:'0 в Python — это False, значит выполняется else → "B"'},
+  {q:'Какой отступ стандартный в Python?',code:'',opts:['2 пробела','3 пробела','4 пробела','8 пробелов'],ans:2,exp:'Стандарт PEP8 — 4 пробела для отступов.'},
+  {q:'Что напечатает этот код?',code:`n = 5\nif n > 10:\n    print("Большое")\nelif n > 3:\n    print("Среднее")\nelse:\n    print("Маленькое")`,opts:['Большое','Маленькое','Среднее','Ничего'],ans:2,exp:'5 > 10 — ложь; 5 > 3 — истина → "Среднее"'}
+];
+
+let qIdx=0, score=0, qAnswered=false;
+
+function formatCode(code){
+  if(!code) return '';
+  return code
+    .replace(/\b(if|elif|else|while|print|and|or|not|in|is)\b/g,'<span class="kw">$1</span>')
+    .replace(/"([^"]*)"/g,'<span class="str">"$1"</span>')
+    .replace(/\b(\d+)\b/g,'<span class="num">$1</span>')
+    .replace(/(#.*)/g,'<span class="cm">$1</span>');
+}
+
+function renderQuiz(){
+  const area = document.getElementById('quizArea');
+  const score_el = document.getElementById('quizScore');
+  if(qIdx >= quizData.length){
+    area.style.display='none';
+    score_el.style.display='block';
+    showFinalScore();
+    return;
+  }
+  score_el.style.display='none';
+  area.style.display='block';
+  const q = quizData[qIdx];
+  qAnswered = false;
+  document.getElementById('quizBarFill').style.width=(qIdx/10*100)+'%';
+  document.getElementById('quizCount').textContent=`${qIdx} / 10`;
+  area.innerHTML=`
+    <div class="quiz-card">
+      <div class="quiz-q">❓ ${q.q}</div>
+      ${q.code?`<div class="quiz-code">${formatCode(q.code)}</div>`:'<div style="margin-bottom:20px;"></div>'}
+      <div class="quiz-options" id="quizOpts"></div>
+      <div class="quiz-feedback" id="quizFb"></div>
+      <div class="quiz-next" id="quizNextBtn" style="display:none;">
+        <button class="btn btn-primary" onclick="nextQuestion()">${qIdx<9?'Следующий →':'Завершить 🏁'}</button>
+      </div>
+    </div>`;
+  const opts = document.getElementById('quizOpts');
+  q.opts.forEach((o,i)=>{
+    const btn=document.createElement('button');
+    btn.className='quiz-opt';
+    btn.innerHTML=`<span class="opt-icon">${['🅐','🅑','🅒','🅓'][i]}</span>${o}`;
+    btn.onclick=()=>answerQuestion(i,btn);
+    opts.appendChild(btn);
+  });
+}
+
+function answerQuestion(idx,btn){
+  if(qAnswered) return;
+  qAnswered=true;
+  const q=quizData[qIdx];
+  const opts=document.querySelectorAll('#quizOpts .quiz-opt');
+  opts.forEach(b=>b.disabled=true);
+  const fb=document.getElementById('quizFb');
+  if(idx===q.ans){
+    score++;
+    btn.classList.add('correct');
+    fb.className='quiz-feedback show ok';
+    fb.textContent='✅ Правильно! '+q.exp;
+  } else {
+    btn.classList.add('wrong');
+    opts[q.ans].classList.add('correct');
+    fb.className='quiz-feedback show err';
+    fb.textContent='❌ Неверно. '+q.exp;
+  }
+  document.getElementById('quizNextBtn').style.display='block';
+}
+function nextQuestion(){qIdx++;renderQuiz();}
+function restartQuiz(){qIdx=0;score=0;renderQuiz();}
+
+function showFinalScore(){
+  document.getElementById('quizBarFill').style.width='100%';
+  document.getElementById('quizCount').textContent='10 / 10';
+  const pct = score/10;
+  const circle = document.getElementById('scoreCircle');
+  circle.style.background=`conic-gradient(var(--accent) ${pct*360}deg, rgba(255,255,255,.1) 0deg)`;
+  document.getElementById('scoreNum').textContent=`${score}/10`;
+  const titles=['Попробуй ещё раз! 💪','Хорошее начало! 🌱','Молодец! 👍','Отлично! 🌟','Великолепно! 🏆'];
+  const msgs=[
+    'Перечитай материал и попробуй снова.',
+    'Почти! Ещё немного практики.',
+    'Ты хорошо понял тему!',
+    'Ты настоящий знаток условий и циклов!',
+    'Идеальный результат! Ты настоящий Python-мастер!'
+  ];
+  const ti = score<=2?0:score<=4?1:score<=6?2:score<=8?3:4;
+  document.getElementById('scoreTitle').textContent=titles[ti];
+  document.getElementById('scoreMsg').textContent=msgs[ti];
+  if(score>=7) launchConfetti();
+}
+
+renderQuiz();
+
+// ===== CONFETTI =====
+function launchConfetti(){
+  const colors=['#7c3aed','#ec4899','#f59e0b','#10b981','#3b82f6','#f97316'];
+  for(let i=0;i<60;i++){
+    setTimeout(()=>{
+      const el=document.createElement('div');
+      el.className='confetti-piece';
+      el.style.left=Math.random()*100+'vw';
+      el.style.background=colors[Math.floor(Math.random()*colors.length)];
+      el.style.width=(Math.random()*10+5)+'px';
+      el.style.height=(Math.random()*10+5)+'px';
+      el.style.animationDuration=(Math.random()*2+1.5)+'s';
+      el.style.animationDelay=Math.random()*.5+'s';
+      el.style.borderRadius=Math.random()>0.5?'50%':'2px';
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),3000);
+    },i*30);
+  }
+}
+
+// ===== CERTIFICATE =====
+function generateCert(){
+  const name = document.getElementById('certName').value.trim() || 'Юный программист';
+  const canvas = document.getElementById('cert-canvas');
+  canvas.style.display = 'block';
+  const ctx = canvas.getContext('2d');
+  const w=800,h=560;
+
+  // Background
+  ctx.fillStyle='#0f0f1a';
+  ctx.fillRect(0,0,w,h);
+
+  // Stars
+  ctx.fillStyle='rgba(255,255,255,.3)';
+  for(let i=0;i<80;i++){
+    const x=Math.random()*w, y=Math.random()*h, r=Math.random()*1.5+.3;
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+  }
+
+  // Gradient border
+  const grad = ctx.createLinearGradient(0,0,w,h);
+  grad.addColorStop(0,'#7c3aed');
+  grad.addColorStop(0.4,'#ec4899');
+  grad.addColorStop(0.7,'#f59e0b');
+  grad.addColorStop(1,'#10b981');
+  ctx.strokeStyle=grad;
+  ctx.lineWidth=6;
+  ctx.beginPath();
+  roundRect(ctx,12,12,w-24,h-24,20);
+  ctx.stroke();
+
+  // Inner border
+  ctx.strokeStyle='rgba(124,58,237,.3)';
+  ctx.lineWidth=1.5;
+  ctx.beginPath();
+  roundRect(ctx,22,22,w-44,h-44,14);
+  ctx.stroke();
+
+  // Title
+  ctx.fillStyle='#c4b5fd';
+  ctx.font='bold 14px sans-serif';
+  ctx.textAlign='center';
+  ctx.letterSpacing='3px';
+  ctx.fillText('СЕРТИФИКАТ ОБ ОКОНЧАНИИ', w/2, 80);
+
+  // Snake emoji area
+  ctx.font='60px sans-serif';
+  ctx.fillText('🐍', w/2, 155);
+
+  // Course name
+  const g2=ctx.createLinearGradient(w/2-200,0,w/2+200,0);
+  g2.addColorStop(0,'#a78bfa');
+  g2.addColorStop(1,'#f9a8d4');
+  ctx.fillStyle=g2;
+  ctx.font='bold 28px sans-serif';
+  ctx.letterSpacing='0px';
+  ctx.fillText('Условные операторы и циклы в Python', w/2, 200);
+
+  // "This is awarded to"
+  ctx.fillStyle='#64748b';
+  ctx.font='16px sans-serif';
+  ctx.fillText('Настоящим подтверждается, что', w/2, 250);
+
+  // Name
+  ctx.fillStyle='#ffffff';
+  ctx.font='bold 42px serif';
+  ctx.fillText(name, w/2, 310);
+
+  // Underline
+  const nl = ctx.measureText(name).width;
+  ctx.strokeStyle='#7c3aed';
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(w/2-nl/2,320);
+  ctx.lineTo(w/2+nl/2,320);
+  ctx.stroke();
+
+  // Description
+  ctx.fillStyle='#94a3b8';
+  ctx.font='15px sans-serif';
+  ctx.fillText('успешно изучил(а) тему: if, elif, else и while', w/2, 355);
+
+  // Topics row
+  const topics=['if','elif','else','while'];
+  const tW=90, tGap=14;
+  const totalW = topics.length*(tW+tGap)-tGap;
+  let tx = (w-totalW)/2;
+  topics.forEach((t,i)=>{
+    const colors2=['#7c3aed','#3b82f6','#f59e0b','#10b981'];
+    ctx.fillStyle=colors2[i]+'33';
+    roundRect(ctx,tx,375,tW,30,8);
+    ctx.fill();
+    ctx.strokeStyle=colors2[i];
+    ctx.lineWidth=1;
+    ctx.beginPath();
+    roundRect(ctx,tx,375,tW,30,8);
+    ctx.stroke();
+    ctx.fillStyle=colors2[i];
+    ctx.font='bold 13px monospace';
+    ctx.fillText(t,tx+tW/2,396);
+    tx+=tW+tGap;
+  });
+
+  // Date
+  const now=new Date();
+  ctx.fillStyle='#64748b';
+  ctx.font='13px sans-serif';
+  ctx.fillText(`Дата: ${now.toLocaleDateString('ru-RU')}`, w/2, 445);
+
+  // PyKids logo
+  ctx.fillStyle='#7c3aed';
+  ctx.font='bold 18px sans-serif';
+  ctx.fillText('🐍 PyKids', w/2, 500);
+
+  ctx.fillStyle='rgba(124,58,237,.3)';
+  ctx.font='11px sans-serif';
+  ctx.fillText('Python обучение для детей 9-15 лет', w/2, 520);
+
+  document.getElementById('certActions').style.display='block';
+}
+
+function roundRect(ctx,x,y,w,h,r){
+  ctx.moveTo(x+r,y);
+  ctx.lineTo(x+w-r,y);
+  ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r);
+  ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h);
+  ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r);
+  ctx.quadraticCurveTo(x,y,x+r,y);
+  ctx.closePath();
+}
+
+function downloadCert(){
+  const canvas=document.getElementById('cert-canvas');
+  const link=document.createElement('a');
+  link.download='python-certificate.png';
+  link.href=canvas.toDataURL('image/png');
+  link.click();
+}
+
+// ===== INIT =====
+updateProgress();
+</script>
+</body>
+</html>
